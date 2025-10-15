@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Information Management System (SIMS) - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <h1>SIMS Dashboard</h1>
+        <nav id="main-nav" style="display: none;">
+            <a href="#" onclick="showSection('dashboard')" id="nav-dashboard">Dashboard</a>
+            <a href="#" onclick="showSection('registration')" id="nav-registration">Register Student</a>
+            <a href="#" onclick="showSection('students')">Student List</a>
+            <a href="#" onclick="showSection('attendance')" id="nav-attendance">Attendance</a>
+            <a href="#" onclick="showSection('marks-entry')">Marks Entry</a>
+            <a href="#" onclick="showSection('staff-management')" id="nav-staff-management">Staff</a> 
+            <a href="#" onclick="showSection('fees-management')" id="nav-fees-management">Fees</a> 
+            <a href="#" onclick="showSection('timetable-management')" id="nav-timetable">Time Table</a> 
+            <a href="#" onclick="showSection('reports')">Reports</a>
+            <a href="#" onclick="handleLogout()" class="close-btn" style="margin-left: 30px; padding: 8px 15px; font-size: 16px;">Logout</a>
+        </nav>
+    </header>  
+    <div class="container">
+
+        <section id="login" class="active">
+            <h2>System Login</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username:</label>
+                    <input type="text" id="username" value="admin" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" value="12345" required>
+                </div>
+                <button type="submit" class="submit-btn" style="width: 100%;">Log In</button>
+                <p id="login-message" class="error-text"></p>
+                <p style="margin-top: 25px; color: #555; font-size: 14px;">
+                    **Test Credentials (Local Storage):** <br>
+                    Admin: `admin` / `12345` (Full Access) <br>
+                    Teacher: `teacher` / `12345` (Limited Access)
+                </p>
+            </form>
+        </section>
+        
+        <section id="dashboard" class="hidden">
+            <h2>👋 Welcome, <span id="user-name"></span></h2>
+            
+            <div class="stats-grid">
+                <div class="card stat-card" style="border-bottom: 5px solid #3b82f6;">
+                    <h3 style="color: #3b82f6;">TOTAL STUDENTS</h3>
+                    <div class="stat-content-wrapper">
+                        <span style="font-size: 36px; color: #3b82f6;">🧑‍🎓</span>
+                        <p id="stat-total-students" class="stat-number" style="color: #3b82f6;">0</p>
+                    </div>
+                </div>
+                <div class="card stat-card" style="border-bottom: 5px solid #ef4444;">
+                    <h3 style="color: #ef4444;">TOTAL STAFF</h3>
+                    <div class="stat-content-wrapper">
+                        <span style="font-size: 36px; color: #ef4444;">👨‍🏫</span>
+                        <p id="stat-total-staff" class="stat-number" style="color: #ef4444;">0</p>
+                    </div>
+                </div>
+                <div class="card stat-card" style="border-bottom: 5px solid #10b981;">
+                    <h3 style="color: #10b981;">TOTAL FEES COLLECTED</h3>
+                    <div class="stat-content-wrapper">
+                        <span style="font-size: 36px; color: #10b981;">💰</span>
+                        <p id="stat-fees-collected" class="stat-number" style="color: #10b981;">INR 0</p>
+                    </div>
+                </div>
+                <div class="card stat-card" style="border-bottom: 5px solid #f97316;">
+                    <h3 style="color: #f97316;">OVERALL ATTENDANCE %</h3>
+                    <div class="stat-content-wrapper">
+                        <span style="font-size: 36px; color: #f97316;">📊</span>
+                        <p id="stat-attendance-today" class="stat-number" style="color: #f97316;">0%</p>
+                    </div>
+                </div>
+                <div class="card stat-card" style="border-bottom: 5px solid #9333ea;">
+                    <h3 style="color: #9333ea;">STUDENTS WITH NO MARKS</h3>
+                    <div class="stat-content-wrapper">
+                        <span style="font-size: 36px; color: #9333ea;">✍️</span>
+                        <p id="stat-pending-marks" class="stat-number" style="color: #9333ea;">0</p>
+                    </div>
+                </div>
+                <div class="card stat-card quick-actions-card" style="border-bottom: 5px solid var(--primary-color);">
+                    <h3>QUICK ACTIONS</h3>
+                    <a href="#" onclick="showSection('attendance')" class="submit-btn action-edit" style="display: block; margin-bottom: 10px; background-color: var(--secondary-color);">Take Attendance</a>
+                    <a href="#" onclick="showSection('marks-entry')" class="submit-btn action-edit" style="background-color: var(--accent-color);">Enter Marks</a>
+                </div>
+            </div>
+
+            <div class="card recent-activity-list">
+                <h3>Recent System Status</h3>
+                <p>The system is currently running optimally. Use the reports section for detailed summaries.</p>
+            </div>
+        </section>
+        
+        <section id="registration" class="hidden">
+            <h2>Student Registration (Admin Only)</h2>
+            <form id="registrationForm"> 
+                <div class="form-group">
+                    <label for="reg-name">Name:</label>
+                    <input type="text" id="reg-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-roll_no">Roll No. (Unique):</label>
+                    <input type="text" id="reg-roll_no" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-class_name">Class:</label>
+                    <select id="reg-class_name" required>
+                        <option value="">Select Class</option>
+                        <option value="10th">10th Grade</option>
+                        <option value="11th">11th Grade</option>
+                        <option value="12th">12th Grade</option>
+                        <option value="B.Tech">B.Tech</option>
+                        <option value="B.C.A">B.C.A</option>
+                        <option value="M.C.A">M.C.A</option>
+                        <option value="B.B.A">B.B.A</option>
+                        <option value="B.COM">B.COM</option>
+                        <option value="B.S.C">B.S.C</option>
+                        <option value="B.A">B.A</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="reg-dob">Date of Birth:</label>
+                    <input type="date" id="reg-dob" required>
+                </div>
+                <button type="submit" class="submit-btn">Register Student</button>
+                <p id="reg-message" class="error-text"></p>
+            </form>
+        </section>
+
+       <section id="students" class="hidden">
+        <h2>Student List</h2>
+        
+        <div class="search-container">
+            <input type="text" id="student-search" placeholder="Roll No. या Name द्वारा खोजें..." onkeyup="handleSearchStudents()">
+        </div>
+        
+        <p id="student-list-message" class="error-text"></p>
+        <div class="data-table">
+        <table>
+            <thead>
+                <tr>
+                    <th>Roll No.</th>
+                    <th>Name</th>
+                    <th>Class</th>
+                    <th>DOB</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="students-table-body">
+                </tbody>
+            </table>
+            </div>
+            </section>
+
+        <section id="profile" class="hidden">
+            <h2 id="profile-heading">Student Profile: Loading...</h2>
+            <div class="profile-card">
+                <h3>Personal Details</h3>
+                <div class="profile-details-grid">
+                    <p><strong>Name:</strong> <span id="profile-name">N/A</span></p>
+                    <p><strong>Roll No:</strong> <span id="profile-roll_no">N/A</span></p>
+                    <p><strong>Class:</strong> <span id="profile-class">N/A</span></p>
+                    <p><strong>DOB:</strong> <span id="profile-dob">N/A</span></p>
+                </div>
+            </div>
+            <div class="profile-card">
+                <h3>Marks Report</h3>
+                <p id="profile-marks-message" class="error-text"></p>
+                <div class="data-table">
+                    <table id="profile-marks-table">
+                        <thead>
+                            <tr>
+                                <th>Exam Name</th>
+                                <th>Subject</th>
+                                <th>Marks Scored</th>
+                            </tr>
+                        </thead>
+                        <tbody id="profile-marks-body">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="profile-card">
+                <h3>Attendance Summary</h3>
+                <p id="profile-attendance-message" class="error-text"></p>
+                <div id="profile-attendance-summary">
+                    <p><strong>Total Days Recorded:</strong> <span id="profile-total-days">0</span></p>
+                    <p><strong>Days Present:</strong> <span id="profile-days-present">0</span></p>
+                    <p><strong>Percentage:</strong> <span id="profile-percentage">0%</span></p>
+                </div>
+                <h4 style="margin-top: 20px;">Detailed Attendance (Last 5 Days)</h4>
+                <div class="data-table">
+                    <table id="profile-attendance-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="profile-attendance-body">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <button class="submit-btn" onclick="showSection('students')">← Back to List</button>
+        </section>
+
+        <section id="attendance" class="hidden">
+            <h2>Daily Attendance (Teacher/Admin)</h2>
+            <form id="attendanceForm">
+                <div class="form-group" style="max-width: 250px;">
+                    <label for="attendance-date">Date:</label>
+                    <input type="date" id="attendance-date" required>
+                </div>
+                <p id="attendance-message" class="error-text"></p>
+                <h3>Students (Mark P for Present, A for Absent)</h3>
+                <div class="data-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Roll No.</th>
+                                <th>Name</th>
+                                <th>Class</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendance-table-body">
+                            </tbody>
+                    </table>
+                </div>
+                <button type="submit" class="submit-btn" style="background-color: var(--accent-color);">Submit Attendance</button>
+            </form>
+        </section>
+
+        <section id="marks-entry" class="hidden">
+            <h2>Marks Entry (Teacher/Admin)</h2>
+            <form id="marksEntryForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="exam-name">Exam Name:</label>
+                        <input type="text" id="exam-name" placeholder="e.g., Mid-Term, Final" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="exam-subject">Subject:</label>
+                        <input type="text" id="exam-subject" placeholder="e.g., Mathematics, History" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="exam-max-marks">Maximum Marks (Max 100):</label>
+                        <input type="number" id="exam-max-marks" value="100" min="1" max="100" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="marks-entry-class">Filter by Class (Optional):</label>
+                        <select id="marks-entry-class" onchange="loadMarksStudents()">
+                            <option value="">All Classes</option>
+                            <option value="10th">10th Grade</option>
+                            <option value="11th">11th Grade</option>
+                            <option value="12th">12th Grade</option>
+                            <option value="B.Tech">B.Tech</option>
+                            <option value="B.C.A">B.C.A</option>
+                            <option value="M.C.A">M.C.A</option>
+                            <option value="B.B.A">B.B.A</option>
+                            <option value="B.COM">B.COM</option>
+                            <option value="B.S.C">B.S.C</option>
+                            <option value="B.A">B.A</option>
+                        </select>
+                    </div>
+                </div>
+
+                <p id="marks-message" class="error-text"></p>
+                
+                <h3>Enter Marks for Students</h3>
+                <div class="data-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Roll No.</th>
+                                <th>Name</th>
+                                <th>Class</th>
+                                <th>Marks Scored</th>
+                            </tr>
+                        </thead>
+                        <tbody id="marks-table-body">
+                            </tbody>
+                    </table>
+                </div>
+                <button type="submit" class="submit-btn" style="background-color: var(--accent-color);">Save Marks</button>
+            </form>
+
+            <h3 style="margin-top: 30px;">View/Edit Existing Marks</h3>
+            <p id="existing-marks-message" class="error-text"></p>
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Exam Name</th>
+                            <th>Subject</th>
+                            <th>Max Marks</th>
+                            <th>Date Recorded</th>
+                            <th>Students Marked</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="existing-marks-body">
+                        </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="staff-management" class="hidden">
+            <h2>Staff Management (Admin Only)</h2>
+            <form id="staffRegistrationForm" style="margin-bottom: 30px;">
+                <h3>Register New Staff</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="staff-name">Name:</label>
+                        <input type="text" id="staff-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="staff-id">Staff ID (Unique):</label>
+                        <input type="text" id="staff-id" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="staff-role">Role:</label>
+                        <select id="staff-role" required>
+                            <option value="">Select Role</option>
+                            <option value="Admin">Admin</option>
+                            <option value="Teacher">Teacher</option>
+                            <option value="Librarian">Librarian</option>
+                            <option value="Management">Management</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="staff-department">Department:</label>
+                        <input type="text" id="staff-department" placeholder="e.g., Mathematics, Admin" required>
+                    </div>
+                </div>
+                <button type="submit" class="submit-btn">Register Staff</button>
+                <p id="staff-reg-message" class="error-text"></p>
+            </form>
+
+            <h3>Current Staff List</h3>
+            <p id="staff-list-message" class="error-text"></p>
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Staff ID</th>
+                            <th>Name</th>
+                            <th>Role</th>
+                            <th>Department</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="staff-table-body">
+                        </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="fees-management" class="hidden">
+            <h2>Fees Management (Admin Only)</h2>
+            <form id="feeEntryForm">
+                <h3>Record Fee Payment</h3>
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label for="fee-roll_no">Student Roll No.:</label>
+                        <input type="text" id="fee-roll_no" required placeholder="Enter Roll No.">
+                    </div>
+                    <div class="form-group">
+                        <label for="fee-amount">Amount (INR):</label>
+                        <input type="number" id="fee-amount" required min="1">
+                    </div>
+                    <div class="form-group">
+                        <label for="fee-type">Fee Type:</label>
+                        <select id="fee-type" required>
+                            <option value="Tuition">Tuition Fee</option>
+                            <option value="Exam">Exam Fee</option>
+                            <option value="Hostel">Hostel Fee</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="fee-date">Payment Date:</label>
+                        <input type="date" id="fee-date" required>
+                    </div>
+                </div>
+                <button type="submit" class="submit-btn">Record Payment</button>
+                <p id="fee-message" class="error-text"></p>
+            </form>
+            
+            <h3 style="margin-top: 30px;">Fees Report</h3>
+            <div class="search-container" style="max-width: 300px; margin-bottom: 20px;">
+                <input type="text" id="fee-search-roll-no" placeholder="Roll No. द्वारा खोजें..." onkeyup="renderFeesReport()">
+            </div>
+            
+            <p id="fees-report-message" class="error-text"></p>
+            
+            <div id="fees-summary" class="profile-card" style="border-left: 5px solid var(--accent-color); margin-bottom: 20px;">
+                <p><strong>Total Fees Collected:</strong> <span id="summary-total-fees">INR 0</span></p>
+                <p><strong>Total Payments Recorded:</strong> <span id="summary-total-payments">0</span></p>
+            </div>
+
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Roll No.</th>
+                            <th>Student Name</th>
+                            <th>Amount (INR)</th>
+                            <th>Fee Type</th>
+                            <th>Payment Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="fees-report-body">
+                        </tbody>
+                </table>
+            </div>
+        </section>
+        
+        <section id="timetable-management" class="hidden">
+            <h2>Time Table Management</h2>
+            
+            <div id="timetable-controls" class="card" style="margin-bottom: var(--vertical-space-unit);">
+                <div class="form-group" style="max-width: 300px;">
+                    <label for="timetable-class-select">Select Class:</label>
+                    <select id="timetable-class-select" onchange="loadTimetableEditor(this.value)">
+                        <option value="">-- Select Class --</option>
+                        </select>
+                </div>
+            </div>
+
+            <p id="timetable-message" class="error-text"></p>
+            
+            <div id="timetable-editor-display" class="hidden">
+                
+                <div id="timetable-admin-editor" class="card" style="margin-bottom: 20px;">
+                    <h3>Time Table Editor (Admin)</h3>
+                    <p style="color: var(--delete-color); font-size: 12px; margin-bottom: 10px;">Warning: Submitting will OVERWRITE the existing timetable for the selected class.</p>
+                    <form id="timetableForm">
+                        <div id="timetable-periods-container" style="margin-bottom: 20px;">
+                            </div>
+                        <button type="button" class="submit-btn" onclick="addPeriodRow()">+ Add Period</button>
+                        <button type="submit" class="submit-btn" style="background-color: var(--secondary-color);">Save Timetable</button>
+                    </form>
+                </div>
+                
+                <div id="timetable-viewer-section" class="card">
+                    <h3>Time Table for <span id="viewer-class-name"></span></h3>
+                    <p id="timetable-viewer-message" class="error-text"></p>
+                    <div class="data-table">
+                        <table id="timetable-display-table">
+                            <thead>
+                                <tr>
+                                    <th>Time</th>
+                                    <th>Monday</th>
+                                    <th>Tuesday</th>
+                                    <th>Wednesday</th>
+                                    <th>Thursday</th>
+                                    <th>Friday</th>
+                                    <th>Saturday</th>
+                                </tr>
+                            </thead>
+                            <tbody id="timetable-table-body">
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="reports" class="hidden">
+            <h2>Reports & Analytics</h2>
+            <div class="form-group" style="max-width: 350px;">
+                <label for="report-filter-type">Select Report Type:</label>
+                <select id="report-filter-type">
+                    <option value="students">All Students List</option>
+                    <option value="attendance">Attendance Summary</option>
+                    <option value="marks">Marks Summary</option>
+                    <option value="fees">Fees Summary</option>
+                    <option value="staff">Staff List</option>
+                </select>
+            </div>
+
+            <div id="report-controls-marks" class="hidden">
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label for="report-exam-select">Select Exam:</label>
+                        <select id="report-exam-select">
+                            </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="report-subject-select">Select Subject (Optional):</label>
+                        <select id="report-subject-select">
+                            </select>
+                    </div>
+                </div>
+            </div>
+
+            <div id="report-controls-attendance" class="hidden">
+                <div class="form-group" style="max-width: 300px;">
+                    <label for="report-attendance-class">Filter by Class (Optional):</label>
+                    <select id="report-attendance-class">
+                        <option value="">All Classes</option>
+                        <option value="10th">10th Grade</option>
+                        <option value="11th">11th Grade</option>
+                        <option value="12th">12th Grade</option>
+                        <option value="B.Tech">B.Tech</option>
+                        <option value="B.C.A">B.C.A</option>
+                        <option value="M.C.A">M.C.A</option>
+                        <option value="B.B.A">B.B.A</option>
+                        <option value="B.COM">B.COM</option>
+                        <option value="B.S.C">B.S.C</option>
+                        <option value="B.A">B.A</option>
+                    </select>
+                </div>
+            </div>
+
+            <button id="generate-report-btn" class="submit-btn" style="background-color: var(--primary-color);">Generate Report</button>
+            <button id="export-csv-btn" class="submit-btn action-edit" style="background-color: var(--accent-color); margin-left: 10px;">Export to CSV</button>
+
+            <p id="report-message" class="error-text" style="margin-top: 20px;"></p>
+            
+            <div class="data-table" style="margin-top: 20px;">
+                <table id="report-display-table">
+                    <thead>
+                        </thead>
+                    <tbody id="report-table-body">
+                        </tbody>
+                </table>
+            </div>
+        </section>
+
+
+    </div>
+    
+    <div id="editModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeEditModal()">&times;</span>
+            <h2>Edit Student Details</h2>
+            <form id="editForm">
+                <div class="form-group">
+                    <label for="edit-roll_no">Roll No. (Cannot be changed):</label>
+                    <input type="text" id="edit-roll_no" readonly style="background-color: #eee;">
+                </div>
+                <div class="form-group">
+                    <label for="edit-name">Name:</label>
+                    <input type="text" id="edit-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-class_name">Class:</label>
+                    <select id="edit-class_name" required>
+                        <option value="10th">10th Grade</option>
+                        <option value="11th">11th Grade</option>
+                        <option value="12th">12th Grade</option>
+                        <option value="B.Tech">B.Tech</option>
+                        <option value="B.C.A">B.C.A</option>
+                        <option value="M.C.A">M.C.A</option>
+                        <option value="B.B.A">B.B.A</option>
+                        <option value="B.COM">B.COM</option>
+                        <option value="B.S.C">B.S.C</option>
+                        <option value="B.A">B.A</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="edit-dob">Date of Birth:</label>
+                    <input type="date" id="edit-dob" required>
+                </div>
+                <button type="submit" class="submit-btn">Save Changes</button>
+                <p id="edit-message" class="error-text"></p>
+            </form>
+        </div>
+    </div>
+    
+    <div id="staffEditModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeStaffEditModal()">&times;</span>
+            <h2>Edit Staff Details</h2>
+            <form id="staffEditForm">
+                <div class="form-group">
+                    <label for="edit-staff-id">Staff ID (Cannot be changed):</label>
+                    <input type="text" id="edit-staff-id" readonly style="background-color: #eee;">
+                </div>
+                <div class="form-group">
+                    <label for="edit-staff-name">Name:</label>
+                    <input type="text" id="edit-staff-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-staff-role">Role:</label>
+                    <select id="edit-staff-role" required>
+                        <option value="Admin">Admin</option>
+                        <option value="Teacher">Teacher</option>
+                        <option value="Librarian">Librarian</option>
+                        <option value="Management">Management</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="edit-staff-department">Department:</label>
+                    <input type="text" id="edit-staff-department" placeholder="e.g., Mathematics, Admin" required>
+                </div>
+                <button type="submit" class="submit-btn">Save Changes</button>
+                <p id="staff-edit-message" class="error-text"></p>
+            </form>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

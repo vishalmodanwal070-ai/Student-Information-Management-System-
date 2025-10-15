@@ -1,0 +1,510 @@
+/* style.css (ULTIMATE POLISH: MAXIMUM LINES, COMPACT DASHBOARD, PREMIUM LOOK) */
+
+/* --- 1. Typography Import (Poppins for Headings, Roboto for Body) --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Roboto:wght@300;400;500;700&display=swap');
+
+/* --- 2. Global Styles and Variables --- */
+:root {
+    /* Deep Modern Blue Palette */
+    --primary-color: #0d47a1; /* Deep Navy Blue */
+    --secondary-color: #00bcd4; /* Vibrant Cyan/Teal - Highlight */
+    --accent-color: #43a047; /* Deeper Green - Success */
+    --delete-color: #e53935; /* Darker Red - Danger */
+    --edit-color: #fb8c00; /* Darker Orange - Edit */
+    
+    --background-color: #eef2f8; /* Light Sky Blue/Grey texture */
+    --card-background: #ffffff;
+    --text-color: #263238; /* Dark Slate Grey for Body Text */
+    --subtle-text: #78909c; /* Lighter text for labels/hints */
+    
+    /* Advanced Shadowing (Soft UI / Neumorphism) */
+    --shadow-up: -6px -6px 16px rgba(255, 255, 255, 0.9), 6px 6px 16px rgba(0, 0, 0, 0.1);
+    --shadow-up-hover: -10px -10px 20px rgba(255, 255, 255, 0.95), 10px 10px 20px rgba(0, 0, 0, 0.15);
+    --shadow-inset: inset 2px 2px 5px rgba(0, 0, 0, 0.1), inset -2px -2px 5px rgba(255, 255, 255, 0.8);
+    --shadow-focus-glow: 0 0 0 4px rgba(0, 188, 212, 0.4); 
+    
+    /* Compactness variables */
+    --vertical-space-unit: 15px;
+    --card-padding: 18px;
+    --grid-gap: 15px;
+}
+
+/* --- Base Body, Transitions, and Custom Scrollbar --- */
+* {
+    box-sizing: border-box;
+    /* Global transition for smoothness on all interactive elements */
+    transition: background-color 0.3s, color 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    margin: 0;
+    /* COMPACT: Reduced top padding */
+    padding-top: 65px; 
+    line-height: 1.5;
+    animation: fadeIn 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-thumb {
+    background: var(--secondary-color);
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #0097a7;
+}
+
+
+/* --- 3. Header: Frosted Glass Effect and Navigation Polish --- */
+.header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    /* Frosted Glass */
+    background: rgba(255, 255, 255, 0.95); 
+    backdrop-filter: blur(10px); 
+    -webkit-backdrop-filter: blur(10px);
+    color: var(--primary-color);
+    /* COMPACT: Reduced padding */
+    padding: 12px 30px; 
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); 
+    border-bottom: 2px solid var(--secondary-color);
+    z-index: 1000; 
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--primary-color);
+    letter-spacing: -0.2px;
+}
+
+nav a {
+    color: var(--primary-color);
+    margin-left: 15px;
+    padding: 8px 15px;
+    border-radius: 20px; 
+    font-weight: 500;
+    opacity: 0.9;
+    position: relative;
+    overflow: hidden; /* For ripple effect simulation */
+}
+
+nav a:hover {
+    background-color: var(--secondary-color);
+    color: white;
+    transform: translateY(-1px); 
+    box-shadow: 0 4px 10px rgba(0, 188, 212, 0.3);
+}
+
+/* --- 4. Container and Sections (COMPACTNESS ENFORCED) --- */
+.container {
+    /* COMPACT: Reduced overall padding */
+    padding: 25px; 
+    max-width: 1350px; /* Wider container */
+    /* COMPACT: Reduced vertical margin for less scroll */
+    margin: var(--vertical-space-unit) auto; 
+    background-color: var(--card-background);
+    border-radius: 15px; 
+    box-shadow: var(--shadow-up);
+}
+
+.hidden {
+    display: none !important;
+}
+
+h2 {
+    font-family: 'Poppins', sans-serif;
+    color: var(--primary-color);
+    border-left: 5px solid var(--secondary-color);
+    padding: 5px 0 5px 15px;
+    /* COMPACT: Minimal margin below heading */
+    margin-bottom: var(--vertical-space-unit); 
+    font-size: 24px;
+    font-weight: 700;
+}
+h3 {
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-color);
+    /* COMPACT: Minimal margin above sub-heading */
+    margin-top: var(--vertical-space-unit); 
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* --- 5. Login Section Polish --- */
+#login {
+    max-width: 400px;
+    padding: 40px; 
+    border-radius: 15px;
+    background-color: var(--card-background);
+    box-shadow: var(--shadow-up);
+    border-top: 6px solid var(--secondary-color);
+}
+#login h2 {
+    text-align: center;
+    border: none;
+    margin-bottom: 25px; 
+    color: var(--secondary-color);
+}
+
+/* --- 6. Form Styles: Detailed Inset Look --- */
+.form-group {
+    margin-bottom: 15px; /* COMPACT FORM SPACING */
+}
+.form-group label {
+    display: block;
+    margin-bottom: 6px; /* COMPACT LABEL SPACING */
+    font-weight: 500;
+    color: var(--subtle-text);
+    font-size: 14px;
+}
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 10px; /* COMPACT INPUT PADDING */
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    background-color: var(--background-color);
+    /* Inset shadow for professional depth */
+    box-shadow: var(--shadow-inset);
+    color: var(--text-color);
+}
+.form-group input:focus, .form-group select:focus {
+    background-color: white;
+    box-shadow: var(--shadow-focus-glow);
+    outline: none;
+}
+
+/* Readonly fields should look distinct */
+input[readonly] {
+    opacity: 0.7;
+    cursor: default;
+    background-color: #e0e6ee !important;
+}
+
+/* Form Layouts */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--grid-gap);
+    margin-bottom: var(--vertical-space-unit);
+}
+.form-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--grid-gap);
+    margin-bottom: var(--vertical-space-unit);
+}
+
+/* --- 7. Button Styling: 3D Press Effect and Transitions --- */
+button, .submit-btn, .close-btn {
+    cursor: pointer;
+    border: none;
+    color: white;
+    padding: 10px 20px; /* COMPACT BUTTON PADDING */
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    margin-top: 15px; /* COMPACT BUTTON MARGIN */
+    letter-spacing: 0.3px;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2); /* Base 3D shadow */
+    transition: all 0.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* General Action Colors */
+.submit-btn {
+    background-color: var(--primary-color);
+}
+.close-btn {
+    background-color: var(--delete-color);
+}
+.action-edit {
+    background-color: var(--edit-color);
+}
+.action-view {
+    background-color: var(--secondary-color);
+}
+
+/* Hover/Active State for 3D Press */
+button:hover, .submit-btn:hover, .close-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 rgba(0, 0, 0, 0.2);
+}
+button:active, .submit-btn:active, .close-btn:active {
+    transform: translateY(2px); /* Simulate button press */
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.2);
+}
+
+/* --- 8. Dashboard Grid and Card Polish --- */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--grid-gap);
+    margin-bottom: var(--vertical-space-unit);
+    /* [MODIFIED] 3D Effect Base: कंटेनर में परिप्रेक्ष्य (perspective) जोड़ें */
+    perspective: 1500px; /* <--- NEW LINE for 3D effect */
+}
+.card {
+    background-color: var(--card-background);
+    padding: var(--card-padding);
+    border-radius: 12px;
+    box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.05), -3px -3px 10px rgba(255, 255, 255, 0.8);
+    /* Minimal hover effect for depth */
+    transform: translateZ(0);
+}
+
+.stat-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 120px;
+    /* [NEW] 3D Environment Setup */
+    transform-style: preserve-3d; 
+}
+.stat-card h3 {
+    margin: 0;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+}
+.stat-content-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+.stat-number {
+    font-family: 'Poppins', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    margin: 0;
+}
+
+/* [NEW] 3D Effect on Card Hover */
+.stat-card:hover {
+    /* translateZ(50px) कार्ड को स्क्रीन से बाहर 50px खींचता है, जिससे पॉप-आउट इफ़ेक्ट मिलता है */
+    transform: translateZ(50px) rotateX(1deg) rotateY(1deg) scale(1.03); 
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25), var(--shadow-up-hover); 
+    z-index: 10; /* मंडराने वाले कार्ड को ऊपर लाएं */
+}
+
+
+.quick-actions-card a {
+    text-align: center;
+}
+.recent-activity-list {
+    margin-top: var(--vertical-space-unit);
+}
+.recent-activity-list h3 {
+    margin-top: 0;
+}
+
+/* --- 9. Data Table (Universal Table Style) --- */
+.data-table {
+    overflow-x: auto;
+    width: 100%;
+    margin-top: var(--vertical-space-unit);
+}
+.data-table table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    min-width: 600px;
+}
+.data-table th, .data-table td {
+    padding: 12px; /* Standardized table padding */
+    text-align: left;
+    border-bottom: 1px solid #f0f0f0; 
+}
+.data-table th {
+    background-color: var(--primary-color);
+    color: white;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    position: sticky; /* Keep header visible on vertical scroll */
+    top: 0;
+    z-index: 10;
+}
+.data-table tr:hover {
+    background-color: #f7f9fb; /* Subtle row hover */
+}
+.data-table tr:last-child td {
+    border-bottom: none;
+}
+.data-table td button {
+    margin: 5px 3px;
+    padding: 5px 10px;
+    font-size: 12px;
+}
+.profile-link {
+    color: var(--secondary-color);
+    text-decoration: none;
+    font-weight: 600;
+}
+.profile-link:hover {
+    text-decoration: underline;
+}
+
+/* Attendance & Marks Specific Styles (Inline form elements) */
+.attendance-status {
+    width: 100%;
+    max-width: 120px;
+}
+.marks-input {
+    text-align: center;
+}
+
+/* --- 10. Modal Styles (For Edit Forms) --- */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+.modal-content {
+    background-color: var(--card-background);
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 500px;
+    width: 90%;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+.close-button {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 30px;
+    font-weight: bold;
+    color: var(--delete-color);
+    cursor: pointer;
+}
+.close-button:hover {
+    color: var(--primary-color);
+}
+
+/* --- 11. Search Bar Polish --- */
+.search-container {
+    position: relative;
+    margin-bottom: var(--vertical-space-unit);
+    max-width: 400px; /* Limit search width */
+}
+#student-search {
+    padding-left: 40px; /* Space for the icon */
+}
+.search-container::before {
+    content: "🔍"; 
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    color: var(--subtle-text);
+}
+
+/* --- 12. Profile Section Cards (Tight Spacing) --- */
+.profile-card {
+    background-color: #f7f9fb;
+    border-left: 5px solid var(--secondary-color); 
+    /* COMPACT: Reduced padding */
+    padding: 15px 20px;
+    /* COMPACT: Reduced margin */
+    margin-bottom: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+.profile-card h3 {
+    padding-bottom: 5px;
+    margin-top: 0;
+}
+.profile-details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    font-size: 15px;
+}
+
+/* --- 13. Responsive Adjustments (Ensuring Compactness on Mobile too) --- */
+@media (max-width: 768px) {
+    body {
+        padding-top: 60px;
+    }
+    .header {
+        padding: 8px 15px;
+    }
+    .header h1 {
+        font-size: 20px;
+    }
+    nav a {
+        margin-left: 8px;
+        padding: 5px 10px;
+        font-size: 14px;
+    }
+    .container {
+        padding: 15px;
+    }
+    h2 {
+        font-size: 20px;
+    }
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    .form-grid, .form-grid-2 {
+        grid-template-columns: 1fr;
+    }
+    .modal-content {
+        width: 95%;
+        margin: 15px;
+    }
+}
+
+/* --- 14. Time Table Management Styles (NEW) --- */
+
+.period-row > div {
+    /* To make sure each input group in the flex row looks correct */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Ensure inputs within the editor form are compact */
+#timetable-admin-editor input[type="text"] {
+    padding: 8px; /* Slightly smaller padding for density */
+    font-size: 14px;
+}
+
+/* Adjust table size for better fit */
+#timetable-display-table th, 
+#timetable-display-table td {
+    font-size: 14px;
+    padding: 8px;
+    white-space: nowrap; /* Prevent wrapping in cells */
+}
+
+/* Special styling for time column */
+#timetable-display-table tr td:first-child {
+    font-weight: 600;
+    color: var(--primary-color);
+}
